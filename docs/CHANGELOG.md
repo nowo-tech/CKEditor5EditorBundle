@@ -55,6 +55,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+
+- REQ-RUNTIME-004: new "Runtime settings" section in docs/CONFIGURATION.md. None of the settings is DB-capable (preset and
+  `lazy_load` are build-time wiring; `upload_url` is a security control that receives files and the upload CSRF token), so the bundle has no settings port
+  and no `runtime_settings` option. No code change.
+
 ## [1.14.2] - 2026-12-13
 
 ### Changed
