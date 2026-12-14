@@ -15,6 +15,7 @@ Root key: `nowo_ckeditor5_editor`
 - [Translation overrides](#translation-overrides)
 - [Phone toolbar](#phone-toolbar)
 - [Parameters exposed to the container](#parameters-exposed-to-the-container)
+- [Runtime settings (REQ-RUNTIME-004)](#runtime-settings-req-runtime-004)
 
 ## Top-level
 
@@ -144,3 +145,24 @@ editor mounts (CKEditor cannot switch grouping on a live toolbar).
 ## Parameters exposed to the container
 
 The DI extension sets `nowo_ckeditor5_editor.default_profile` and `nowo_ckeditor5_editor.profiles`, plus legacy aliases `nowo_ckeditor5_editor.default_config` / `nowo_ckeditor5_editor.configs` (same values), backward-compatible scalars for the **default** profile, and `nowo_ckeditor5_editor.lazy_load` (bool). Prefer resolving behaviour through `Ckeditor5EditorType` and YAML profiles.
+
+## Runtime settings (REQ-RUNTIME-004)
+
+**None DB-capable; every setting is env-only (compile-time or security-sensitive), so the bundle has no settings port,
+no Instance Settings section and no `runtime_settings` option.** This is the documentation-only path of
+REQ-RUNTIME-004 (rule 6): a setting only moves to the database when it is not wiring, not a security control and not
+needed before the database is available.
+
+| Key | Type | Default | Secret | Env-only | Why env-only |
+| --- | --- | --- | --- | --- | --- |
+| `default_profile` | string | `default` | no | yes | selects which profile the forms use; names a key of the configuration (wiring) |
+| `lazy_load` | bool | `false` | no | yes | selects which script the Twig function renders; a build-time switch of the front-end wiring |
+| `profiles.<name>.preset` | string | n/a | no | yes | selects the CKEditor build (plugins and toolbar) that is compiled into the shipped assets |
+| `profiles.<name>.toolbar`, `min_height`, `form_theme`, `debug`, `theme`, `chrome` | bool / string | see above | no | yes | presentation of the editor, applied when the profile is built into the form view; the Twig and asset wiring they select are compile-time |
+| `profiles.<name>.upload_url` | string\|null | `null` | no | yes | **security control**: the browser posts the uploaded images and the upload CSRF token (rendered with the field) to this URL. A value that a settings editor could change from the database would let it send files and a token to any host, so the endpoint stays in configuration (or is set by the host's own code per field, see below). The bundle itself makes no outbound request. |
+
+The bundle owns no secret (the upload CSRF token is derived by Symfony's token manager and is never stored).
+
+A host that needs a per-tenant or runtime value passes it where it renders the field, from its own store:
+`'editor_config' => ['upload_url' => $this->uploads->urlFor($tenant), ...]` (see
+[Form type options](#form-type-ckeditor5editortype-options)); the bundle does not read the database for it.
