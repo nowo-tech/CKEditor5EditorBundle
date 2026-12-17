@@ -130,7 +130,7 @@ Presets include **`standard`**, **`simple`**, **`minimal`**, **`emoji`**, **`typ
 - TS/JS: **100%** lines, branches, functions and statements on every file in `src/Resources/assets/src/` (`ckeditor5-editor.ts`, `ckeditor5-editor-loader.ts`, `logger.ts`; gate in `vitest.config.ts`, CI fails below it). The editor tests replace `ckeditor5` with a test double; the real CKEditor 5 classic editor is exercised by the demo (`make demo-smoke`, `make test-e2e` and the `/demo/variants` pages).
 - Python: N/A
 
-CI runs PHPUnit (matrix **PHP 8.2–8.5** × **Symfony 7.4 / 8.0 / 8.1**), PHPStan, PHP-CS-Fixer dry-run, and Vitest coverage on pushes and pull requests.
+CI runs PHPUnit (matrix **PHP 8.2–8.5** × **Symfony 7.4 / 8.1**), PHPStan, PHP-CS-Fixer dry-run, and Vitest coverage on pushes and pull requests.
 
 ## License
 
