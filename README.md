@@ -74,7 +74,7 @@ $builder->add('body', Ckeditor5EditorType::class, [
 | Symfony | PHP (minimum) | Notes |
 | ------- | ------------- | ----- |
 | **7.4** | **8.2+** | Tested in CI on **7.4** |
-| **8.0**, **8.1** | **8.4+** | Symfony 8 requirement; tested in CI on **8.0** and **8.1** |
+| **8.0**, **8.1** | **8.4+** | Symfony 8 requirement; tested in CI on **8.1** |
 
 Composer constraints: `^7.4 \|\| ^8.0` on Symfony components. See [INSTALLATION.md](docs/INSTALLATION.md).
 

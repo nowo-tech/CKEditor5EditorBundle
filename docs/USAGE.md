@@ -12,6 +12,8 @@
 - [Using it from a DDD / hexagonal application](#using-it-from-a-ddd--hexagonal-application)
 - [Overriding Twig templates (REQ-TWIG-001)](#overriding-twig-templates-req-twig-001)
 - [Translation overrides](#translation-overrides)
+- [Scrollbars](#scrollbars)
+- [Browser console](#browser-console)
 
 ## Form type
 
