@@ -13,7 +13,7 @@
 | **7.4** | **8.2+** | `^7.4` on Symfony components |
 | **8.0**, **8.1** | **8.4+** | `^8.0` on Symfony components |
 
-The bundle declares `^7.4 \|\| ^8.0` on required Symfony packages (including **`symfony/asset`** for the `nowo_ckeditor5_editor` asset package). Symfony **8** needs PHP **≥8.4** (upstream requirement). CI verifies **7.4**, **8.0**, and **8.1** — see [`.github/workflows/ci.yml`](../.github/workflows/ci.yml).
+The bundle declares `^7.4 \|\| ^8.0` on required Symfony packages (including **`symfony/asset`** for the `nowo_ckeditor5_editor` asset package). Symfony **8** needs PHP **≥8.4** (upstream requirement). CI verifies **7.4** and **8.1** — see [`.github/workflows/ci.yml`](../.github/workflows/ci.yml).
 
 ```bash
 composer require nowo-tech/ckeditor5-editor-bundle:^1.0
