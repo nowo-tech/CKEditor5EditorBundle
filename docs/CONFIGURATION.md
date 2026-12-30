@@ -34,7 +34,7 @@ Root key: `nowo_ckeditor5_editor`
 | `min_height`  | string | `240px`                     | CSS min-height of the editable region. |
 | `form_theme`  | string | `form_div_layout.html.twig` | Base Symfony form theme; must align with your app `twig.form_themes`. |
 | `debug`       | bool   | `false`                     | Verbose browser console logging from the bundle script. |
-| `preset`      | string | —                           | Build preset: `standard`, `simple`, `minimal`, `emoji`, `typography`, `variables`, … (see `EditorPreset`). |
+| `preset`      | string | `standard`                  | Build preset: `standard`, `simple`, `minimal`, `emoji`, `typography`, `variables`, … (see `EditorPreset`). |
 | `theme`       | string | `light`                     | Chrome palette: `light`, `dark`, or `auto` (`EditorTheme` backed enum). |
 | `chrome`      | string | `utilities`                 | Editor frame: `utilities` (Bootstrap-style utility classes `border rounded bg-white shadow-sm`, `p-1`: today's markup) or `tokens` (UiKit `--nowo-ui-*` tokens, dark mode and content typography included; `EditorChrome`). See [Token chrome](#token-chrome). |
 | `upload_url`  | string | `null`                      | Optional URL for Simple Upload Adapter (demo/apps provide POST endpoints). Requires `framework.csrf_protection` (the upload token is rendered with the field). |
@@ -155,13 +155,14 @@ needed before the database is available.
 
 | Key | Type | Default | Secret | Env-only | Why env-only |
 | --- | --- | --- | --- | --- | --- |
-| `default_profile` | string | `default` | no | yes | selects which profile the forms use; names a key of the configuration (wiring) |
+| `default_profile` | string | `default` | no | yes | selects which profile the forms use; names a key of the configuration (wiring, checked when the container is built) |
+| `html_sanitizer` | string\|null | `null` (no server-side sanitization) | no | yes | **security control** and compile-time wiring: decides whether the submitted HTML is sanitized and by which service (`allowlist`, `strict` or a service id); the alias and the form type argument are set when the container is built |
 | `lazy_load` | bool | `false` | no | yes | selects which script the Twig function renders; a build-time switch of the front-end wiring |
-| `profiles.<name>.preset` | string | n/a | no | yes | selects the CKEditor build (plugins and toolbar) that is compiled into the shipped assets |
-| `profiles.<name>.toolbar`, `min_height`, `form_theme`, `debug`, `theme`, `chrome` | bool / string | see above | no | yes | presentation of the editor, applied when the profile is built into the form view; the Twig and asset wiring they select are compile-time |
+| `profiles.<name>.preset` | enum | `standard` | no | yes | selects one of the fixed sets of plugins and toolbar items (`EditorPreset`) that are compiled into the shipped script |
+| `profiles.<name>.toolbar`, `.min_height`, `.form_theme`, `.debug`, `.theme`, `.chrome` | bool / string / string / bool / enum / enum | `true` / `240px` / `form_div_layout.html.twig` / `false` / `light` / `utilities` | no | yes | presentation of the editor, applied when the profile is built into the form view; the Twig and asset wiring they select are compile-time |
 | `profiles.<name>.upload_url` | string\|null | `null` | no | yes | **security control**: the browser posts the uploaded images and the upload CSRF token (rendered with the field) to this URL. A value that a settings editor could change from the database would let it send files and a token to any host, so the endpoint stays in configuration (or is set by the host's own code per field, see below). The bundle itself makes no outbound request. |
 
-The bundle owns no secret (the upload CSRF token is derived by Symfony's token manager and is never stored).
+The [legacy and flat keys](#legacy-keys-and-flat-yaml) map to these same settings. The bundle owns no secret (the upload CSRF token is derived by Symfony's token manager and is never stored).
 
 A host that needs a per-tenant or runtime value passes it where it renders the field, from its own store:
 `'editor_config' => ['upload_url' => $this->uploads->urlFor($tenant), ...]` (see
