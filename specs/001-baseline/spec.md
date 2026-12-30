@@ -6,7 +6,8 @@
 
 **Package**: `nowo-tech/ckeditor5-editor-bundle`  
 **Configuration root**: `nowo_ckeditor5_editor`  
-**Code inventory**: [`code-inventory.md`](code-inventory.md)
+**Code inventory**: [`code-inventory.md`](code-inventory.md)  
+**Integrator specification**: [`docs/SPEC-DRIVEN-DEVELOPMENT.md`](../../docs/SPEC-DRIVEN-DEVELOPMENT.md) (integrator docs: [installation](../../docs/INSTALLATION.md), [configuration](../../docs/CONFIGURATION.md), [usage](../../docs/USAGE.md))
 
 ---
 
@@ -48,6 +49,9 @@ Symfony form type and Twig themes that embed **CKEditor 5** with configurable pr
 
 - **FR-BUNDLE-001**: `NowoCkeditor5EditorBundle` + alias `nowo_ckeditor5_editor`.
 - **FR-CFG-001 / FR-CFG-002**: Editor defaults, presets, and DI wiring.
+- **FR-DI-001**: `Resources/config/services.yaml` registers the bundle services.
+- **FR-PHP-001**: `EditorTheme` enumerates the editor wrapper palettes (`light`, `dark`, `auto`).
+- **FR-PRESET-001**: `EditorPreset` enumerates the toolbar presets (`standard`, `simple`, `minimal`, `emoji`, `typography`, `variables`).
 - **FR-FORM-001**: `Ckeditor5EditorType` exposes options documented in [`docs/USAGE.md`](../../docs/USAGE.md).
 - **FR-SEC-001**: `Ckeditor5HtmlSanitizerInterface` plus identity, allowlist, and `html_sanitizer: strict` (allowlist with embeds disabled). Submit path uses `Ckeditor5HtmlSanitizeTransformer`.
 - **FR-WORKER-001**: Bundle services are safe under FrankenPHP worker scenario B (`reset_kernel: false`); documented in [`docs/FRANKENPHP-WORKER-AUDIT.md`](../../docs/FRANKENPHP-WORKER-AUDIT.md). PHPStan includes `ruleset-classic` + `ruleset-worker-strict` (worker rules + request-superglobal flags).
@@ -62,9 +66,17 @@ Symfony form type and Twig themes that embed **CKEditor 5** with configurable pr
 
 ---
 
+## Key entities
+
+- **`Ckeditor5EditorType`**: the form type, with its editor profiles from `nowo_ckeditor5_editor`.
+- **`EditorPreset`**, **`EditorTheme`** and **`EditorChrome`**: the toolbar preset, the editor wrapper palette and the way the editor frame is painted.
+- **`Ckeditor5HtmlSanitizerInterface`**: what runs on the submitted HTML.
+
+---
+
 ## Success Criteria
 
-- **SC-001**: **42/42** files under `src/` mapped in [`code-inventory.md`](code-inventory.md) (13 PHP, 4 TS/CSS sources, 2 co-located Vitest files, 5 config/build outputs, 7 translations, 11 Twig themes; audited 2026-10-20).
+- **SC-001**: **47/47** files under `src/` mapped in [`code-inventory.md`](code-inventory.md) (14 PHP, 4 TS/CSS sources, 6 co-located Vitest files, 5 config/build outputs, 7 translations, 11 Twig themes; audited 2026-12-30).
 - **SC-002**: Config keys match `Configuration.php` and [`docs/CONFIGURATION.md`](../../docs/CONFIGURATION.md), including `html_sanitizer` (`null` / `allowlist` / `strict` / custom service id) and `lazy_load`.
 - **SC-003**: `composer qa` passes; PHPUnit line coverage on `src/` is **100%**; Vitest runs when TS changes.
 
@@ -84,4 +96,4 @@ Symfony form type and Twig themes that embed **CKEditor 5** with configurable pr
 
 ## Validation
 
-`composer qa` (PHP-CS-Fixer, PHPStan, PHPUnit with 100% line coverage on `src/`), `pnpm test` (Vitest, when TypeScript changes), `make release-check`. Inventory check: `git ls-files src | wc -l` must equal the inventory total (42).
+`composer qa` (PHP-CS-Fixer, PHPStan, PHPUnit with 100% line coverage on `src/`), `pnpm test` (Vitest, when TypeScript changes), `make release-check`. Inventory check: `git ls-files src | wc -l` must equal the inventory total (47).
