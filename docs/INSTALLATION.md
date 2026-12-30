@@ -71,7 +71,7 @@ When developing the bundle from a git clone, rebuild the JS with `pnpm run build
 
 If your app uses [Symfony AssetMapper](https://symfony.com/doc/current/frontend/asset_mapper.html), the bundle registers the `nowo_ckeditor5_editor` asset package. Run `assets:install` once so `ckeditor5-editor.js` (and `ckeditor5-editor-loader.js`) are published to `public/bundles/nowockeditor5editor/`, or copy the built file into your own asset pipeline. The layout loads it via `asset(nowo_ckeditor5_editor_asset_path('ckeditor5-editor.js'), nowo_ckeditor5_editor_asset_package())`.
 
-Persisted HTML may require sanitization — see [SECURITY.md](SECURITY.md). To override Twig themes or translations, see [CONFIGURATION.md](CONFIGURATION.md#overriding-bundle-twig-templates).
+Persisted HTML may require sanitization — see [SECURITY.md](SECURITY.md). To override Twig themes or translations, see [CONFIGURATION.md](CONFIGURATION.md#twig-overrides).
 
 ## Twig Extra Bundle (REQ-TWIG-004)
 
